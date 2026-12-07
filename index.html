@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d0a">
+  <meta name="description" content="BENisONLINE — Personal Command Center">
+  <title>BENisONLINE | Personal Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <div id="boot-screen" class="boot-screen" aria-label="System startup">
+    <div class="boot-inner">
+      <div class="boot-mark">B<span>_</span></div>
+      <div class="boot-name">BENisONLINE</div>
+      <div class="boot-line"><span id="boot-progress"></span></div>
+      <div id="boot-status" class="boot-status">INITIALIZING PERSONAL COMMAND CENTER...</div>
+      <div class="boot-version">BEN OS // WEB INTERFACE 1.0.0</div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="BENisONLINE home">
+        <span class="brand-icon">B<span>_</span></span>
+        <span class="brand-copy"><strong>BENisONLINE</strong><small>PERSONAL COMMAND CENTER</small></span>
+      </a>
+      <div class="sidebar-status"><span class="pulse-dot"></span> ALL SYSTEMS NOMINAL</div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview <kbd>01</kbd></button>
+        <button class="nav-item" data-page="time"><span>◷</span> Time Center <kbd>02</kbd></button>
+        <button class="nav-item" data-page="map"><span>⌖</span> Global Map <kbd>03</kbd></button>
+        <button class="nav-item" data-page="navigation"><span>✥</span> Navigation <kbd>04</kbd></button>
+        <button class="nav-item" data-page="weather"><span>☼</span> Weather Station <kbd>05</kbd></button>
+        <button class="nav-item" data-page="monitor"><span>⌁</span> System Monitor <kbd>06</kbd></button>
+        <button class="nav-item" data-page="terminal"><span>›_</span> Terminal <kbd>07</kbd></button>
+        <button class="nav-item" data-page="utilities"><span>⌘</span> Utilities <kbd>08</kbd></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="nav-label">SYSTEM</div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+        <div class="sidebar-user">
+          <div class="avatar">B</div>
+          <div><strong>BEN_GUB</strong><small>LOCAL OPERATOR</small></div>
+          <span class="user-online"></span>
+        </div>
+        <div class="sidebar-foot">BENisONLINE <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>BEN OS</span><i>/</i><strong id="page-crumb">OVERVIEW</strong></div>
+        <div class="top-actions">
+          <div class="top-clock"><span class="pulse-dot"></span><span id="top-time">--:--:--</span><small id="top-zone">LOCAL</small></div>
+          <button class="icon-button" id="sound-toggle" title="Toggle sound" aria-label="Toggle sound">♫</button>
+          <button class="icon-button" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">☾</button>
+          <button class="icon-button notification-trigger" id="notification-toggle" title="Notifications" aria-label="Notifications">♧<b id="notification-count">0</b></button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">PERSONAL COMMAND CENTER <span class="live-tag"><i></i> LIVE</span></div><h1>Good day, <span>Operator.</span></h1><p>Your digital workspace is online. Here's your system overview.</p></div>
+          <div class="heading-date"><span id="date-label">---</span><strong id="day-label">---</strong></div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="card-top"><span>LOCAL TIME</span><span class="stat-icon">◷</span></div><div class="stat-value mono" id="hero-time">--:--:--</div><div class="stat-foot"><span class="green-text">● LIVE CLOCK</span><span id="hero-zone">Asia/Bangkok</span></div></article>
+          <article class="stat-card"><div class="card-top"><span>WEATHER</span><span class="stat-icon">☼</span></div><div class="stat-value"><span id="w-temp-mini">--</span>°<small> C</small></div><div class="stat-foot"><span class="muted" id="w-desc-mini">LOADING...</span><span class="status-pill" id="w-place-mini">BANGKOK</span></div></article>
+          <article class="stat-card"><div class="card-top"><span>WEB STATUS</span><span class="stat-icon">⌁</span></div><div class="stat-value"><span class="green-text">ONLINE</span></div><div class="stat-foot"><span class="muted">INTERFACE OPERATIONAL</span><span class="green-text">● READY</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel clock-panel">
+            <div class="panel-heading"><div><span class="eyebrow">TIME SYSTEM</span><h2>World clock</h2></div><button class="text-button" data-open="time">OPEN TIME CENTER ↗</button></div>
+            <div class="big-clock mono" id="world-clock">--:--:--</div>
+            <div class="clock-meta"><span id="world-date">---</span><span class="green-text" id="world-timezone">ASIA/BANGKOK</span></div>
+            <div class="inline-controls"><label class="sr-only" for="timezone-select">Choose time zone</label><select id="timezone-select" class="select-control"><option value="Asia/Bangkok">Bangkok (UTC+7)</option><option value="Asia/Tokyo">Tokyo</option><option value="Europe/London">London</option><option value="America/New_York">New York</option><option value="America/Los_Angeles">Los Angeles</option><option value="Europe/Paris">Paris</option><option value="Asia/Seoul">Seoul</option><option value="Australia/Sydney">Sydney</option><option value="UTC">UTC</option></select><span class="hint">Timezone updates automatically</span></div>
+          </article>
+          <article class="panel terminal-mini">
+            <div class="panel-heading"><div><span class="eyebrow">COMMAND LINE</span><h2>Terminal</h2></div><button class="text-button" data-open="terminal">EXPAND ↗</button></div>
+            <div class="terminal-output" id="mini-output"><div class="terminal-muted">BEN OS [Version 1.0.0]</div><div>Type <span class="green-text">help</span> to list available commands.</div><div class="terminal-muted">This is a safe in-browser command simulator.</div></div>
+            <form class="terminal-input-row" id="mini-terminal-form"><span>visitor@benos:~$</span><input id="mini-terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="enter command..."><button aria-label="Run command">↵</button></form>
+          </article>
+          <article class="panel weather-card">
+            <div class="panel-heading"><div><span class="eyebrow">ENVIRONMENT</span><h2>Weather station</h2></div><span class="status-pill" id="w-pill">LOADING</span></div>
+            <div class="weather-placeholder"><span class="weather-symbol" id="w-symbol">☁</span><div><strong id="w-title">Loading weather...</strong><small id="w-sub">Live data from Open-Meteo</small></div></div>
+            <button class="outline-button" data-open="weather">OPEN WEATHER MODULE</button>
+          </article>
+        </div>
+        <section class="panel widget-panel">
+          <div class="panel-heading"><div><span class="eyebrow">PERSONAL WORKSPACE</span><h2>Quick access</h2></div><button class="text-button" data-open="settings">MANAGE WIDGETS ↗</button></div>
+          <div class="quick-grid">
+            <button class="quick-widget" data-open="map"><span>⌖</span><strong>Global Map</strong><small>Explore locations</small></button>
+            <button class="quick-widget" data-open="navigation"><span>✥</span><strong>Compass</strong><small>Device orientation</small></button>
+            <button class="quick-widget" data-open="utilities"><span>⌘</span><strong>Utilities</strong><small>Useful tools</small></button>
+            <button class="quick-widget" data-open="monitor"><span>⌁</span><strong>System Monitor</strong><small>Browser diagnostics</small></button>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="page-time">
+        <div class="page-heading"><div><div class="eyebrow">REAL-TIME MODULE</div><h1>Time <span>Center.</span></h1><p>Track the present moment across time zones.</p></div></div>
+        <div class="panel time-center-panel"><span class="eyebrow">SELECTED TIME ZONE</span><div class="big-clock extra-large mono" id="time-page-clock">--:--:--</div><div id="time-page-date" class="clock-meta">---</div><div class="time-zone-row"><label for="timezone-select-2">TIME ZONE</label><select id="timezone-select-2" class="select-control"><option value="Asia/Bangkok">Asia/Bangkok</option><option value="Asia/Tokyo">Asia/Tokyo</option><option value="Europe/London">Europe/London</option><option value="America/New_York">America/New_York</option><option value="America/Los_Angeles">America/Los_Angeles</option><option value="Europe/Paris">Europe/Paris</option><option value="Asia/Seoul">Asia/Seoul</option><option value="Australia/Sydney">Australia/Sydney</option><option value="UTC">UTC</option></select></div></div>
+        <div class="section-title">WORLD TIMEZONES</div><div class="world-time-grid" id="world-time-grid"></div>
+      </section>
+
+      <section class="page" id="page-map">
+        <div class="page-heading"><div><div class="eyebrow">GEOSPATIAL MODULE</div><h1>Global <span>Map.</span></h1><p>Explore the world and inspect geographic coordinates.</p></div></div>
+        <div class="panel map-panel">
+          <div class="map-toolbar">
+            <div><span class="eyebrow">LIVE MAP VIEW</span><strong>World map · Dark green</strong></div>
+            <div class="map-actions">
+              <button class="outline-button" id="map-home">RESET VIEW</button>
+              <button class="outline-button" id="map-locate">MY LOCATION</button>
+            </div>
+          </div>
+          <div id="global-map" role="application" aria-label="Interactive world map"></div>
+          <p class="hint" id="map-status">Map ready. Select “My location” to request your location from the browser.</p>
+          <p class="map-attribution">Map data © OpenStreetMap contributors · Tiles © CARTO</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-navigation">
+        <div class="page-heading"><div><div class="eyebrow">DEVICE SENSOR MODULE</div><h1>Navigation <span>System.</span></h1><p>Compass and location tools, subject to browser and device support.</p></div></div>
+        <div class="panel compass-panel">
+          <div class="compass" aria-label="Live device compass">
+            <div class="compass-ring" id="compass-dial">
+              <span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span>
+              <div class="compass-needle" id="compass-needle"></div><div class="compass-pivot"></div>
+            </div>
+          </div>
+          <div class="compass-reading"><strong id="compass-heading">---°</strong><span id="compass-direction">WAITING FOR SENSOR</span></div>
+          <div class="compass-controls">
+            <button class="outline-button" id="start-compass">ENABLE COMPASS SENSOR</button>
+            <button class="outline-button" id="stop-compass">STOP SENSOR</button>
+          </div>
+          <p id="compass-status" class="hint">On supported phones, allow motion/orientation access when prompted. HTTPS is required.</p>
+          <div class="location-tools">
+            <button class="outline-button" id="location-button">REQUEST MY LOCATION</button>
+            <p id="location-result" class="hint">Your location is only requested after you press the button.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-weather">
+        <div class="page-heading"><div><div class="eyebrow">ENVIRONMENTAL DATA</div><h1>Weather <span>Station.</span></h1><p>Current conditions and forecast integration.</p></div></div>
+        <div class="notice"><strong>Live data · Open-Meteo.</strong> <span id="weather-status">Loading...</span></div><div class="stat-grid"><article class="stat-card"><div class="card-top"><span>TEMPERATURE</span></div><div class="stat-value" id="w-temp">— °C</div></article><article class="stat-card"><div class="card-top"><span>HUMIDITY</span></div><div class="stat-value" id="w-hum">— %</div></article><article class="stat-card"><div class="card-top"><span>WIND</span></div><div class="stat-value" id="w-wind">— km/h</div></article><article class="stat-card"><div class="card-top"><span>PRECIPITATION</span></div><div class="stat-value" id="w-rain">— mm</div></article></div><div class="map-actions"><button class="outline-button" id="weather-locate">USE MY LOCATION</button><button class="outline-button" id="weather-refresh">REFRESH</button></div>
+      </section>
+
+      <section class="page" id="page-monitor">
+        <div class="page-heading"><div><div class="eyebrow">LOCAL DIAGNOSTICS</div><h1>System <span>Monitor.</span></h1><p>Browser and application diagnostics available to this webpage.</p></div></div>
+        <div class="stat-grid"><article class="stat-card"><div class="card-top"><span>NETWORK</span></div><div class="stat-value" id="network-state">CHECKING</div><div class="stat-foot">Browser online status</div></article><article class="stat-card"><div class="card-top"><span>LANGUAGE</span></div><div class="stat-value" id="browser-language">—</div><div class="stat-foot">Browser locale</div></article><article class="stat-card"><div class="card-top"><span>PLATFORM</span></div><div class="stat-value" id="browser-platform">—</div><div class="stat-foot">Browser-reported platform</div></article><article class="stat-card"><div class="card-top"><span>SCREEN</span></div><div class="stat-value" id="screen-size">—</div><div class="stat-foot">Viewport dimensions</div></article></div>
+        <div class="stat-grid"><article class="stat-card"><div class="card-top"><span>CPU CORES</span></div><div class="stat-value" id="cpu-cores">—</div></article><article class="stat-card"><div class="card-top"><span>DEVICE MEMORY</span></div><div class="stat-value" id="device-memory">—</div></article><article class="stat-card"><div class="card-top"><span>CONNECTION</span></div><div class="stat-value" id="conn-type">—</div></article><article class="stat-card"><div class="card-top"><span>SESSION</span></div><div class="stat-value mono" id="uptime">00:00</div></article></div>
+        <div class="panel"><div class="panel-heading"><div><span class="eyebrow">RUNTIME</span><h2>Application status</h2></div></div><div class="status-list"><div><span>Interface</span><b class="green-text">OPERATIONAL</b></div><div><span>Local storage</span><b id="storage-state">CHECKING</b></div><div><span>Service worker</span><b id="sw-state">CHECKING</b></div><div><span>External APIs</span><b class="green-text">OPEN-METEO</b></div></div></div>
+      </section>
+
+      <section class="page" id="page-terminal">
+        <div class="page-heading"><div><div class="eyebrow">ADVANCED COMMAND INTERFACE</div><h1>System <span>Terminal.</span></h1><p>Run supported BEN OS commands in the browser.</p></div><button class="outline-button" id="clear-terminal">CLEAR SESSION</button></div>
+        <div class="terminal-full panel"><div class="terminal-titlebar"><div><i></i><i></i><i></i></div><span>BEN OS TERMINAL — SAFE MODE</span><span>LOCAL</span></div><div id="full-output" class="terminal-full-output"><div class="terminal-muted">BEN OS [Version 1.0.0]</div><div>Type <span class="green-text">help</span> to view supported commands.</div><div class="terminal-muted">This terminal does not execute operating-system commands.</div></div><form id="full-terminal-form" class="terminal-input-row"><span>operator@benos:~$</span><input id="full-terminal-input" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type help..."><button aria-label="Run command">↵</button></form></div>
+        <div class="hint terminal-hint">Tip: use ↑ and ↓ to browse command history. Keys <code>1</code>–<code>8</code> switch pages. Try <code>help</code>, <code>time</code>, <code>theme light</code>, <code>notify</code>, or <code>open weather</code>.</div>
+      </section>
+
+      <section class="page" id="page-utilities">
+        <div class="page-heading"><div><div class="eyebrow">TOOLKIT</div><h1>Utility <span>Deck.</span></h1><p>Small tools for everyday digital work.</p></div></div>
+        <div class="utility-grid"><article class="panel utility-card"><span>⌗</span><h2>QR Generator</h2><p>Generate a QR code from text or a URL.</p><input id="qr-text" class="text-control" placeholder="Enter text or URL"><button id="qr-button" class="outline-button">GENERATE QR</button><div id="qr-result" class="qr-result"></div></article><article class="panel utility-card"><span>⎘</span><h2>Text Encoder</h2><p>Encode or decode Base64 text locally.</p><textarea id="encode-input" class="text-control" placeholder="Enter text..."></textarea><div class="button-row"><button id="base64-encode" class="outline-button">ENCODE</button><button id="base64-decode" class="outline-button">DECODE</button></div><textarea id="encode-output" class="text-control" placeholder="Result..." readonly></textarea></article><article class="panel utility-card"><span>⌑</span><h2>SHA-256 Hash</h2><p>Calculate a SHA-256 digest for text in your browser.</p><textarea id="hash-input" class="text-control" placeholder="Text to hash..."></textarea><button id="hash-button" class="outline-button">CALCULATE HASH</button><code id="hash-output" class="hash-output"></code></article><article class="panel utility-card"><span>⚿</span><h2>Password Generator</h2><p>Create a random password locally.</p><div class="inline-controls"><label for="password-length">Length</label><input id="password-length" type="number" min="8" max="64" value="20" class="number-control"></div><button id="password-button" class="outline-button">GENERATE</button><code id="password-output" class="hash-output"></code></article></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">PREFERENCES</div><h1>System <span>Settings.</span></h1><p>Customize your BENisONLINE workspace.</p></div></div>
+        <div class="panel settings-panel"><div class="setting-row"><div><strong>Appearance</strong><small>Choose the interface theme.</small></div><select id="settings-theme" class="select-control"><option value="dark">Dark hacker</option><option value="light">Light workspace</option></select></div><div class="setting-row"><div><strong>Interface sounds</strong><small>Play subtle sounds for selected interactions.</small></div><label class="switch"><input type="checkbox" id="settings-sound"><span></span></label></div><div class="setting-row"><div><strong>Boot animation</strong><small>Show startup sequence when loading.</small></div><label class="switch"><input type="checkbox" id="settings-boot" checked><span></span></label></div><div class="setting-row"><div><strong>Offline support</strong><small>Cache the application shell for repeat visits.</small></div><span class="status-pill">SERVICE WORKER</span></div><div class="setting-row"><div><strong>Reset preferences</strong><small>Restore default theme and sound settings.</small></div><button class="outline-button" id="reset-settings">RESET</button></div></div>
+        <div class="panel widget-settings"><div class="panel-heading"><div><span class="eyebrow">WORKSPACE</span><h2>Widget visibility</h2></div></div><p class="hint">Show or hide Quick Access cards. Your choice is saved in this browser.</p><div id="widget-toggles"></div></div>
+      </section>
+
+      <footer class="app-footer"><span>BENisONLINE <b>●</b> ALL SYSTEMS NOMINAL</span><span>BUILT FOR BEN_GUB // <span id="footer-year"></span></span></footer>
+    </main>
+  </div>
+
+  <aside class="notification-drawer" id="notification-drawer" aria-label="Notification center">
+    <div class="drawer-heading"><div><span class="eyebrow">SYSTEM FEED</span><h2>Notifications</h2></div><button class="icon-button" id="close-notifications" aria-label="Close notifications">×</button></div>
+    <div id="notification-list" class="notification-list"></div>
+    <button id="clear-notifications" class="outline-button">CLEAR ALL</button>
+  </aside>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
