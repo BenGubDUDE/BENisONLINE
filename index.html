@@ -11,6 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.webmanifest">
+  <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
 </head>
 <body>
   <div id="boot-screen" class="boot-screen" aria-label="System startup">
@@ -112,7 +120,17 @@
 
             <section class="page" id="page-map">
         <div class="page-heading"><div><div class="eyebrow">GEOSPATIAL MODULE</div><h1>Global <span>Map.</span></h1><p>Explore the world and inspect geographic coordinates.</p></div></div>
-        <div class="panel map-panel"><div class="map-placeholder"><div class="map-grid"></div><div class="map-center">⌖</div><strong>GLOBAL MAP MODULE</strong><small>Map provider integration planned for a later phase.</small></div><p class="hint">A map provider such as Leaflet with OpenStreetMap tiles can be added in Phase 3.</p></div>
+        <div class="panel map-panel"><div class="map-placeholder">
+          <div class="panel map-panel">
+  <div id="global-map"></div>
+
+  <div class="map-controls">
+    <button id="map-my-location">
+      MY LOCATION
+    </button>
+  </div>
+</div>
+          <div class="map-grid"></div><div class="map-center">⌖</div><strong>GLOBAL MAP MODULE</strong><small>Map provider integration planned for a later phase.</small></div><p class="hint">A map provider such as Leaflet with OpenStreetMap tiles can be added in Phase 3.</p></div>
       </section>
 
       <section class="page" id="page-navigation">
