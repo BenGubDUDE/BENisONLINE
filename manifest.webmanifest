@@ -1,0 +1,9 @@
+{
+  "name": "BENisONLINE Personal Command Center",
+  "short_name": "BENisONLINE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d0a",
+  "theme_color": "#080d0a",
+  "icons": []
+}
