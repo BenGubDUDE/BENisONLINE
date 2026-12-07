@@ -83,3 +83,56 @@ function init(){
  const hash=location.hash.slice(1);if(hash&&$("#page-"+hash))navigate(hash);
 }
 document.addEventListener("DOMContentLoaded",init);
+
+function directionName(deg) {
+  const dirs = [
+    "N", "NE", "E", "SE",
+    "S", "SW", "W", "NW"
+  ];
+  return dirs[Math.round(deg / 45) % 8];
+}
+
+async function startCompass() {
+  const heading = document.querySelector("#compass-heading");
+  const direction = document.querySelector("#compass-direction");
+
+  if (!window.DeviceOrientationEvent) {
+    heading.textContent = "SENSOR UNAVAILABLE";
+    return;
+  }
+
+  if (typeof DeviceOrientationEvent.requestPermission === "function") {
+    const permission =
+      await DeviceOrientationEvent.requestPermission(true);
+
+    if (permission !== "granted") {
+      heading.textContent = "PERMISSION DENIED";
+      return;
+    }
+  }
+
+  window.addEventListener("deviceorientation", event => {
+    let deg = event.webkitCompassHeading;
+
+    if (deg == null && event.absolute && event.alpha != null) {
+      deg = (360 - event.alpha) % 360;
+    }
+
+    if (deg == null) {
+      heading.textContent = "COMPASS UNAVAILABLE";
+      return;
+    }
+
+    deg = Math.round(deg);
+
+    heading.textContent = `HEADING: ${deg}°`;
+    direction.textContent =
+      `DIRECTION: ${directionName(deg)}`;
+
+    document.querySelector(".compass-ring").style.transform =
+      `rotate(${-deg}deg)`;
+  });
+}
+
+document.querySelector("#start-compass")
+  .addEventListener("click", startCompass);
