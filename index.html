@@ -34,7 +34,6 @@
       <nav class="nav-list" aria-label="Main navigation">
         <button class="nav-item active" data-page="overview"><span>▦</span> Overview <kbd>01</kbd></button>
         <button class="nav-item" data-page="time"><span>◷</span> Time Center <kbd>02</kbd></button>
-        <button class="nav-item" data-page="youtube"><span>▶</span> YouTube Studio <kbd>03</kbd></button>
         <button class="nav-item" data-page="map"><span>⌖</span> Global Map <kbd>04</kbd></button>
         <button class="nav-item" data-page="navigation"><span>✥</span> Navigation <kbd>05</kbd></button>
         <button class="nav-item" data-page="weather"><span>☼</span> Weather Station <kbd>06</kbd></button>
@@ -72,7 +71,6 @@
         </div>
         <div class="stat-grid">
           <article class="stat-card"><div class="card-top"><span>LOCAL TIME</span><span class="stat-icon">◷</span></div><div class="stat-value mono" id="hero-time">--:--:--</div><div class="stat-foot"><span class="green-text">● LIVE CLOCK</span><span id="hero-zone">Asia/Bangkok</span></div></article>
-          <article class="stat-card"><div class="card-top"><span>YOUTUBE CHANNEL</span><span class="stat-icon">▶</span></div><div class="stat-value">Ben_gub</div><div class="stat-foot"><span class="muted">API NOT CONNECTED</span><span class="status-pill">PENDING</span></div></article>
           <article class="stat-card"><div class="card-top"><span>WEATHER</span><span class="stat-icon">☼</span></div><div class="stat-value">--°<small> C</small></div><div class="stat-foot"><span class="muted">AWAITING WEATHER API</span><span class="status-pill">OFFLINE DATA</span></div></article>
           <article class="stat-card"><div class="card-top"><span>WEB STATUS</span><span class="stat-icon">⌁</span></div><div class="stat-value"><span class="green-text">ONLINE</span></div><div class="stat-foot"><span class="muted">INTERFACE OPERATIONAL</span><span class="green-text">● READY</span></div></article>
         </div>
@@ -94,11 +92,6 @@
             <div class="weather-placeholder"><span class="weather-symbol">☁</span><div><strong>Weather data unavailable</strong><small>Connect a weather provider to load live conditions.</small></div></div>
             <button class="outline-button" data-open="weather">OPEN WEATHER MODULE</button>
           </article>
-          <article class="panel youtube-card">
-            <div class="panel-heading"><div><span class="eyebrow">CREATOR ANALYTICS</span><h2>YouTube overview</h2></div><span class="status-pill">DEMO / NO API</span></div>
-            <div class="youtube-empty"><div class="yt-symbol">▶</div><div><strong>Ben_gub</strong><small>Channel data will appear here after API setup.</small></div></div>
-            <button class="outline-button" data-open="youtube">OPEN YOUTUBE STUDIO</button>
-          </article>
         </div>
         <section class="panel widget-panel">
           <div class="panel-heading"><div><span class="eyebrow">PERSONAL WORKSPACE</span><h2>Quick access</h2></div><button class="text-button" data-open="settings">MANAGE WIDGETS ↗</button></div>
@@ -117,21 +110,21 @@
         <div class="section-title">WORLD TIMEZONES</div><div class="world-time-grid" id="world-time-grid"></div>
       </section>
 
-      <section class="page" id="page-youtube">
-        <div class="page-heading"><div><div class="eyebrow">CREATOR INTELLIGENCE</div><h1>YouTube <span>Studio.</span></h1><p>Channel overview for Ben_gub.</p></div><span class="status-pill">API NOT CONNECTED</span></div>
-        <div class="notice"><strong>Connection required.</strong> This module currently displays placeholders. Public channel/video information can use YouTube Data API; private analytics requires Google OAuth. Never place private API secrets in GitHub Pages source code.</div>
-        <div class="stat-grid"><article class="stat-card"><div class="card-top"><span>SUBSCRIBERS</span></div><div class="stat-value">—</div><div class="stat-foot">Waiting for channel connection</div></article><article class="stat-card"><div class="card-top"><span>TOTAL VIEWS</span></div><div class="stat-value">—</div><div class="stat-foot">Waiting for channel connection</div></article><article class="stat-card"><div class="card-top"><span>VIDEOS</span></div><div class="stat-value">—</div><div class="stat-foot">Waiting for channel connection</div></article><article class="stat-card"><div class="card-top"><span>CHANNEL</span></div><div class="stat-value">Ben_gub</div><div class="stat-foot">Configured channel label</div></article></div>
-        <div class="panel"><div class="panel-heading"><div><span class="eyebrow">CONTENT LIBRARY</span><h2>Recent uploads</h2></div></div><div class="empty-state">Video list will appear after YouTube API integration.</div></div>
-      </section>
-
-      <section class="page" id="page-map">
+            <section class="page" id="page-map">
         <div class="page-heading"><div><div class="eyebrow">GEOSPATIAL MODULE</div><h1>Global <span>Map.</span></h1><p>Explore the world and inspect geographic coordinates.</p></div></div>
         <div class="panel map-panel"><div class="map-placeholder"><div class="map-grid"></div><div class="map-center">⌖</div><strong>GLOBAL MAP MODULE</strong><small>Map provider integration planned for a later phase.</small></div><p class="hint">A map provider such as Leaflet with OpenStreetMap tiles can be added in Phase 3.</p></div>
       </section>
 
       <section class="page" id="page-navigation">
         <div class="page-heading"><div><div class="eyebrow">DEVICE SENSOR MODULE</div><h1>Navigation <span>System.</span></h1><p>Compass and location tools, subject to browser and device support.</p></div></div>
-        <div class="panel compass-panel"><div class="compass" aria-label="Compass placeholder"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><div class="compass-needle"></div><div class="compass-pivot"></div></div></div><div class="empty-state">Compass sensor is not connected. Device orientation support and permission are required.</div><button class="outline-button" id="location-button">REQUEST LOCATION PERMISSION</button><p id="location-result" class="hint">Location is never requested without your action.</p></div>
+        <div class="panel compass-panel">
+          <button class="outline-button" id="start-compass">
+  ACTIVATE COMPASS
+</button>
+
+<p id="compass-heading">HEADING: --°</p>
+<p id="compass-direction">DIRECTION: WAITING</p>
+          <div class="compass" aria-label="Compass placeholder"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><div class="compass-needle"></div><div class="compass-pivot"></div></div></div><div class="empty-state">Compass sensor is not connected. Device orientation support and permission are required.</div><button class="outline-button" id="location-button">REQUEST LOCATION PERMISSION</button><p id="location-result" class="hint">Location is never requested without your action.</p></div>
       </section>
 
       <section class="page" id="page-weather">
