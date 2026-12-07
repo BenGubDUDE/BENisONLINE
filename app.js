@@ -136,3 +136,53 @@ async function startCompass() {
 
 document.querySelector("#start-compass")
   .addEventListener("click", startCompass);
+
+let globalMap;
+
+function initGlobalMap() {
+  if (globalMap) return;
+
+  globalMap = L.map("global-map").setView(
+    [15, 101],
+    5
+  );
+
+  L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors"
+    }
+  ).addTo(globalMap);
+
+  L.marker([15, 101])
+    .addTo(globalMap)
+    .bindPopup("BENisONLINE");
+}
+
+document.querySelector('[data-page="map"]')
+  .addEventListener("click", () => {
+    setTimeout(() => {
+      initGlobalMap();
+      globalMap.invalidateSize();
+    }, 100);
+  });
+
+document.querySelector("#map-my-location")
+  .addEventListener("click", () => {
+    navigator.geolocation.getCurrentPosition(
+      position => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        globalMap.setView([lat, lon], 15);
+
+        L.marker([lat, lon])
+          .addTo(globalMap)
+          .bindPopup("Your current location")
+          .openPopup();
+      },
+      error => alert(error.message),
+      { enableHighAccuracy: true }
+    );
+  });
